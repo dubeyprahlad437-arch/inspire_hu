@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react'
 import {
   Sun, Sunset, Moon, CloudRain, Heart, Stars, Camera, Mail,
@@ -117,28 +116,20 @@ function Scene({ type='night', title, subtitle, quote, children }) {
 function SunriseScene({ go }) {
   return (
     <section className="sunrise-world">
-      <img
-        className="sunrise-background"
-        src={`${import.meta.env.BASE_URL}images/sunrise-couple.webp`}
-        alt="Anime couple watching a beautiful sunrise"
-      />
-
-      <div className="sunrise-overlay"/>
-
+      <StarsLayer/>
+      <div className="sunrise-sky-glow"/>
+      <div className="sunrise-sun"/>
       <div className="sunrise-cloud cloud-one"/>
       <div className="sunrise-cloud cloud-two"/>
       <div className="sunrise-cloud cloud-three"/>
-      <div className="sunrise-cloud cloud-four"/>
-
       <div className="sunrise-birds" aria-hidden="true">
-        <span/><span/><span/><span/><span/>
+        <span>⌁</span><span>⌁</span><span>⌁</span>
       </div>
-
+      <div className="sunrise-hill hill-back"/>
+      <div className="sunrise-hill hill-front"/>
       <div className="sunrise-particles" aria-hidden="true">
-        <i>✦</i><i>✧</i><i>✦</i><i>♡</i>
-        <i>✧</i><i>✦</i><i>✧</i><i>✦</i>
+        <i>✦</i><i>✧</i><i>♡</i><i>✦</i><i>✧</i><i>♡</i>
       </div>
-
       <div className="sunrise-copy">
         <span className="eyebrow"><Sparkles size={14}/> OUR FIRST SUNRISE</span>
         <h1>A New Day,<br/><em>With You.</em></h1>
@@ -150,7 +141,30 @@ function SunriseScene({ go }) {
           A little morning note <ArrowRight size={17}/>
         </button>
       </div>
-
+      <div className="sunrise-anime-couple" aria-hidden="true">
+        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="300" cy="316" rx="245" ry="18" fill="#34233b" opacity=".3"/>
+          <path d="M165 270 Q130 285 115 316 L260 316 Q247 283 220 270Z" fill="#202139"/>
+          <path d="M185 194 Q145 210 145 275 L240 275 Q242 215 215 194Z" fill="#20233d"/>
+          <path d="M157 225 Q120 235 112 270 L151 278 Q166 251 181 247Z" fill="#20233d"/>
+          <path d="M172 181 Q155 160 164 124 Q170 91 202 91 Q237 94 240 130 Q243 164 219 187Z" fill="#e7a77f"/>
+          <path d="M158 145 Q147 101 180 78 Q211 54 244 90 L250 137 Q227 116 213 105 Q190 133 158 145Z" fill="#211b2b"/>
+          <path d="M158 139 Q148 183 180 195 L174 151Z" fill="#211b2b"/>
+          <path d="M375 270 Q345 285 338 316 L490 316 Q475 282 433 270Z" fill="#302039"/>
+          <path d="M370 194 Q335 212 342 275 L443 275 Q451 215 410 194Z" fill="#49304d"/>
+          <path d="M365 220 Q330 235 322 267 L351 279 Q370 250 386 245Z" fill="#49304d"/>
+          <path d="M366 180 Q340 145 352 112 Q362 78 397 82 Q435 83 441 125 Q444 162 417 190Z" fill="#f0b58e"/>
+          <path d="M347 144 Q336 90 373 65 Q414 43 449 88 Q464 113 443 172 Q435 126 410 104 Q387 133 347 144Z" fill="#352035"/>
+          <path d="M441 110 Q470 145 452 225 L428 242 Q442 173 414 135Z" fill="#352035"/>
+          <path d="M354 115 Q337 166 363 218 L377 226 Q361 162 389 119Z" fill="#352035"/>
+          <path d="M145 275 Q110 286 90 306 Q87 319 115 320 L250 320 Q264 305 231 292 L198 275Z" fill="#171b32"/>
+          <path d="M345 275 Q320 291 333 307 L470 320 Q498 319 489 306 Q455 284 421 275Z" fill="#35233c"/>
+          <path d="M177 91 Q198 72 224 91" stroke="#69506a" strokeWidth="4" fill="none" strokeLinecap="round"/>
+          <path d="M369 83 Q397 58 427 91" stroke="#896080" strokeWidth="4" fill="none" strokeLinecap="round"/>
+          <path d="M244 247 Q275 261 294 248 Q306 239 318 249 Q331 261 351 246" fill="none" stroke="#e7a77f" strokeWidth="12" strokeLinecap="round"/>
+          <path d="M294 249 Q301 235 310 249" stroke="#f5c4b0" strokeWidth="5" fill="none"/>
+        </svg>
+      </div>
       <div className="sunrise-bottom-caption">
         TWO HEARTS · ONE SKY · ENDLESS TOMORROWS ♡
       </div>
@@ -167,11 +181,28 @@ export default function App() {
   const [showMissYou,setShowMissYou]=useState(false)
   const [wish,setWish]=useState('')
   const [wishSent,setWishSent]=useState(false)
-  const [memoryIndex,setMemoryIndex]=useState(0)
+
+  const [memoryPhotos,setMemoryPhotos]=useState(()=>{
+    try {
+      return JSON.parse(localStorage.getItem('ourMemoryPhotos') || '[]')
+    } catch {
+      return []
+    }
+  })
+  const [activeMemoryPhoto,setActiveMemoryPhoto]=useState(null)
+  const [memoryError,setMemoryError]=useState('')
 
   useEffect(()=>{
     document.title='Pgl Admi 🥰 × Sweetheart 😊 | Our Little Universe'
   },[])
+
+  useEffect(()=>{
+    try {
+      localStorage.setItem('ourMemoryPhotos',JSON.stringify(memoryPhotos))
+    } catch {
+      setMemoryError('Storage is full. Please remove a photo and try again.')
+    }
+  },[memoryPhotos])
 
   const go=(id)=>{
     setPage(id)
@@ -179,14 +210,65 @@ export default function App() {
     window.scrollTo({top:0,behavior:'smooth'})
   }
 
-  const nextMemory=()=>setMemoryIndex(v=>(v+1)%3)
+  const handleMemoryUpload=(event)=>{
+    const selected=Array.from(event.target.files || [])
+      .filter(file=>file.type.startsWith('image/'))
+      .slice(0,6-memoryPhotos.length)
+
+    if(!selected.length) {
+      event.target.value=''
+      return
+    }
+
+    setMemoryError('')
+
+    Promise.all(selected.map(file=>new Promise(resolve=>{
+      const reader=new FileReader()
+
+      reader.onload=()=>{
+        const image=new Image()
+
+        image.onload=()=>{
+          const maxSize=1000
+          const scale=Math.min(1,maxSize/Math.max(image.width,image.height))
+          const canvas=document.createElement('canvas')
+
+          canvas.width=Math.round(image.width*scale)
+          canvas.height=Math.round(image.height*scale)
+
+          const context=canvas.getContext('2d')
+          context.drawImage(image,0,0,canvas.width,canvas.height)
+
+          resolve(canvas.toDataURL('image/jpeg',0.72))
+        }
+
+        image.onerror=()=>resolve(null)
+        image.src=reader.result
+      }
+
+      reader.onerror=()=>resolve(null)
+      reader.readAsDataURL(file)
+    }))).then(results=>{
+      setMemoryPhotos(previous=>[...previous,...results.filter(Boolean)].slice(0,6))
+    })
+
+    event.target.value=''
+  }
+
+  const removeMemoryPhoto=(index)=>{
+    setMemoryPhotos(previous=>previous.filter((_,photoIndex)=>photoIndex!==index))
+    setActiveMemoryPhoto(null)
+    setMemoryError('')
+  }
 
   const drawLetter=()=>{
     let remaining=messages.map((_,i)=>i).filter(i=>!drawn.includes(i))
+
     if(remaining.length===0){
       remaining=messages.map((_,i)=>i)
       setDrawn([])
     }
+
     const chosen=remaining[Math.floor(Math.random()*remaining.length)]
     setJarIndex(chosen)
     setDrawn(prev=>prev.length===messages.length-1?[]:[...prev,chosen])
@@ -293,34 +375,89 @@ export default function App() {
 
         {page==='memory' && (
           <section className="content-page memory-page">
-            <div className="page-heading">
+            <div className="page-heading memory-heading">
               <span className="eyebrow"><Heart size={14}/> OUR MEMORY</span>
-              <h1>Our story, our little <em>forever.</em></h1>
-              <p>Not a first meeting in person — a first hello through a screen, and a connection worth remembering.</p>
+              <h1>Our Beautiful <em>Memories.</em></h1>
+              <p>Little moments, kept close to our hearts. ♡</p>
             </div>
-            <div className="memory-layout">
-              <div className="polaroid">
-                <div className="memory-art">
-                  <div className="chat-bubble">Hey! 😊</div>
-                  <div className="chat-bubble right">Hii 🥰</div>
-                  <div className="memory-heart">♡</div>
-                  <div className="memory-stars">✦　·　✧　·　✦</div>
-                </div>
-                <div className="polaroid-caption">our first online hello ♡</div>
-              </div>
-              <div className="memory-copy">
-                <span className="memory-tag">A MOMENT WE KEEP</span>
-                <h2>Pgl Admi 🥰 <i>×</i> Sweetheart 😊</h2>
-                <p>Two people, two screens, one unexpected beginning. We haven't met face to face yet, but every conversation can become a little memory of its own.</p>
-                <div className="date-card">
-                  <div><small>DATE</small><strong>Puri Zindagi</strong></div>
-                  <div><small>TIME</small><strong>Puri Zindagi ♾️</strong></div>
-                </div>
-                <div className="memory-quote">“No date, no time limit… just you and me, forever.”</div>
-                <button className="outline-btn" onClick={nextMemory}>View next memory <ArrowRight size={16}/></button>
-                <small className="memory-count">MEMORY NOTE {memoryIndex+1} / 3</small>
-              </div>
+
+            <div className="memory-gallery">
+              {Array.from({length:6},(_,index)=>(
+                <article className={`memory-photo-card memory-card-${index+1}`} key={index}>
+                  <div className="memory-photo-frame">
+                    {memoryPhotos[index] ? (
+                      <>
+                        <button
+                          className="memory-photo-open"
+                          onClick={()=>setActiveMemoryPhoto(memoryPhotos[index])}
+                          aria-label={`Open memory photo ${index+1}`}
+                        >
+                          <img src={memoryPhotos[index]} alt={`Our memory ${index+1}`}/>
+                        </button>
+                        <button
+                          className="memory-remove"
+                          onClick={()=>removeMemoryPhoto(index)}
+                          aria-label="Remove this photo"
+                        >
+                          ×
+                        </button>
+                      </>
+                    ) : (
+                      <label className="memory-empty" htmlFor="memory-photo-upload">
+                        <span className="memory-add-icon">＋</span>
+                        <span className="memory-empty-title">A little memory</span>
+                        <small>ADD PHOTO</small>
+                      </label>
+                    )}
+                  </div>
+                  <div className="memory-photo-caption">
+                    <span>♡</span> MEMORY {String(index+1).padStart(2,'0')}
+                  </div>
+                </article>
+              ))}
             </div>
+
+            <div className="memory-upload-area">
+              <label className="primary-btn memory-upload-btn" htmlFor="memory-photo-upload">
+                <Camera size={17}/> Add Photos
+              </label>
+              <input
+                id="memory-photo-upload"
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleMemoryUpload}
+                hidden
+              />
+              <p>{memoryPhotos.length} of 6 memories added</p>
+              {memoryPhotos.length===6 && <small className="memory-limit">All six little memories are here. ♡</small>}
+              {memoryError && <small className="memory-error">{memoryError}</small>}
+            </div>
+
+            <div className="memory-forever">
+              <span>DATE</span>
+              <strong>Puri Zindagi</strong>
+              <i>♡</i>
+              <span>TIME</span>
+              <strong>Puri Zindagi</strong>
+            </div>
+
+            {activeMemoryPhoto && (
+              <div className="memory-lightbox" onClick={()=>setActiveMemoryPhoto(null)}>
+                <button
+                  className="memory-lightbox-close"
+                  onClick={()=>setActiveMemoryPhoto(null)}
+                  aria-label="Close photo"
+                >
+                  ×
+                </button>
+                <img
+                  src={activeMemoryPhoto}
+                  alt="Our beautiful memory"
+                  onClick={event=>event.stopPropagation()}
+                />
+              </div>
+            )}
           </section>
         )}
 

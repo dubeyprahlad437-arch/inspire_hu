@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react'
 import {
   Sun, Sunset, Moon, CloudRain, Heart, Stars, Camera, Mail, Gift,
@@ -103,14 +104,12 @@ export default function App(){
   const [jarIndex,setJarIndex]=useState(-1)
   const [drawn,setDrawn]=useState([])
   const [showMissYou,setShowMissYou]=useState(false)
-  const [letter,setLetter]=useState('')
   const [wish,setWish]=useState('')
   const [wishSent,setWishSent]=useState(false)
   const [memoryIndex,setMemoryIndex]=useState(0)
 
   useEffect(()=>{document.title='Pgl Admi 🥰 × Sweetheart 😊 | Our Little Universe'},[])
   const go=(id)=>{setPage(id);setMobileOpen(false);window.scrollTo({top:0,behavior:'smooth'})}
-  const current=pages.find(p=>p.id===page)
   const nextMemory=()=>setMemoryIndex(v=>(v+1)%3)
   const drawLetter=()=>{
     let remaining=messages.map((_,i)=>i).filter(i=>!drawn.includes(i))
@@ -144,7 +143,6 @@ export default function App(){
           <div className="forever-line"><span/> DATE: PURI ZINDAGI <b>·</b> TIME: PURI ZINDAGI <InfinityIcon size={16}/></div>
         </div>
         <div className="hero-couple"><Couple/><div className="caption-chip">You & me, under one sky ♡</div></div>
-        <div className="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
       </section>}
 
       {page==='sunrise' && <Scene type="sunrise" title="A New Day, With You" subtitle="SUNRISE WORLD · A SOFT BEGINNING" quote="Every sunrise is a tiny reminder that beautiful things can begin again. ♡"><button className="primary-btn" onClick={()=>go('letters')}>Leave a morning note <ArrowRight size={17}/></button></Scene>}
@@ -165,7 +163,6 @@ export default function App(){
       {page==='wish' && <section className="content-page wish-page"><div className="page-heading"><span className="eyebrow"><Sparkles size={14}/> WISH UNDER THE STARS</span><h1>Make a wish, <em>Sweetheart.</em></h1><p>Write a wish and send it into our imaginary night sky.</p></div><div className="wish-box"><div className="wish-star">✦</div><textarea value={wish} onChange={e=>{setWish(e.target.value);setWishSent(false)}} placeholder="If I could wish for one thing..." maxLength={220}/><button className="primary-btn" disabled={!wish.trim()} onClick={()=>setWishSent(true)}>Send my wish <Send size={16}/></button>{wishSent&&<p className="sent-message">Your wish is shining among the stars. ✨</p>}</div></section>}
     </main>
 
-    <footer><div className="footer-heart">♡</div><p>MADE WITH LOVE FOR <b>PGL ADMI 🥰 & SWEETHEART 😊</b></p><span>“Different screens, same sky.” · NEW YEAR 2027</span></footer>
     {music&&<div className="music-notice"><Music2 size={15}/> Add your own licensed <code>public/music.mp3</code> to enable a soundtrack. <button onClick={()=>setMusic(false)}>Got it</button></div>}
   </div>
 }

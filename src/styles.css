@@ -1,5 +1,4 @@
-```css
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 /* GLOBAL */
 :root {
@@ -537,7 +536,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible {
   font-size:13px;
 }
 
-/* MEMORY - ORIGINAL STYLES */
+/* MEMORY */
 .memory-layout {
   max-width:980px;
   margin:auto;
@@ -875,13 +874,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible {
   letter-spacing:3px;
 }
 .universe-label b { color:var(--gold); }
-.center-note {
-  text-align:center;
-  color:#bbaac5;
-  font-family:'Cormorant Garamond',serif;
-  font-size:21px;
-  margin-top:30px;
-}
 
 /* LETTER JAR */
 .letters-page { text-align:center; }
@@ -1193,7 +1185,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible {
   .hero { padding-left:7%;padding-right:7%; }
 }
 
-/* MOBILE NAVIGATION AND LAYOUT */
+/* MOBILE */
 @media (max-width:850px) {
   .topbar { height:68px; }
   .menu-btn { display:block; }
@@ -1294,9 +1286,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible {
   .memory-photo-viewer img,.photo-lightbox img,.memory-lightbox img { max-height:78vh; }
 
   .universe-card { height:290px;transform:scale(.9); }
-  .orbit-one { width:270px;height:135px; }
-  .orbit-two { width:340px;height:190px; }
-  .universe-label { font-size:8px; }
   .wish-box { padding:24px 18px; }
   .music-notice { font-size:10px; }
 
@@ -1331,4 +1320,3 @@ button:focus-visible,textarea:focus-visible,input:focus-visible {
     transition-duration:.01ms !important;
   }
 }
-```

@@ -117,22 +117,26 @@ function Scene({ type='night', title, subtitle, quote, children }) {
 function SunriseScene({ go }) {
   return (
     <section className="sunrise-world">
-      <StarsLayer/>
-      <div className="sunrise-sky-glow"/>
-      <div className="sunrise-sun"/>
+      <img
+        className="sunrise-background"
+        src={`${import.meta.env.BASE_URL}images/sunrise-couple.webp`}
+        alt="Anime couple watching a beautiful sunrise"
+      />
+
+      <div className="sunrise-overlay"/>
+
       <div className="sunrise-cloud cloud-one"/>
       <div className="sunrise-cloud cloud-two"/>
       <div className="sunrise-cloud cloud-three"/>
+      <div className="sunrise-cloud cloud-four"/>
 
       <div className="sunrise-birds" aria-hidden="true">
-        <span>⌁</span><span>⌁</span><span>⌁</span>
+        <span/><span/><span/><span/><span/>
       </div>
 
-      <div className="sunrise-hill hill-back"/>
-      <div className="sunrise-hill hill-front"/>
-
       <div className="sunrise-particles" aria-hidden="true">
-        <i>✦</i><i>✧</i><i>♡</i><i>✦</i><i>✧</i><i>♡</i>
+        <i>✦</i><i>✧</i><i>✦</i><i>♡</i>
+        <i>✧</i><i>✦</i><i>✧</i><i>✦</i>
       </div>
 
       <div className="sunrise-copy">
@@ -145,13 +149,6 @@ function SunriseScene({ go }) {
         <button className="primary-btn" onClick={()=>go('letters')}>
           A little morning note <ArrowRight size={17}/>
         </button>
-      </div>
-
-      <div className="sunrise-anime-couple" aria-hidden="true">
-        <img
-          src={`${import.meta.env.BASE_URL}images/sunrise-couple.webp`}
-          alt="Anime couple watching a beautiful sunrise"
-        />
       </div>
 
       <div className="sunrise-bottom-caption">

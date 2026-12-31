@@ -118,7 +118,6 @@ function SunriseScene({ go }) {
   return (
     <section className="sunrise-world">
       <StarsLayer/>
-
       <div className="sunrise-sky-glow"/>
       <div className="sunrise-sun"/>
       <div className="sunrise-cloud cloud-one"/>
@@ -149,39 +148,10 @@ function SunriseScene({ go }) {
       </div>
 
       <div className="sunrise-anime-couple" aria-hidden="true">
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="300" cy="316" rx="245" ry="18" fill="#34233b" opacity=".3"/>
-
-          {/* Boy */}
-          <path d="M165 270 Q130 285 115 316 L260 316 Q247 283 220 270Z" fill="#202139"/>
-          <path d="M185 194 Q145 210 145 275 L240 275 Q242 215 215 194Z" fill="#20233d"/>
-          <path d="M157 225 Q120 235 112 270 L151 278 Q166 251 181 247Z" fill="#20233d"/>
-          <path d="M172 181 Q155 160 164 124 Q170 91 202 91 Q237 94 240 130 Q243 164 219 187Z" fill="#e7a77f"/>
-          <path d="M158 145 Q147 101 180 78 Q211 54 244 90 L250 137 Q227 116 213 105 Q190 133 158 145Z" fill="#211b2b"/>
-          <path d="M158 139 Q148 183 180 195 L174 151Z" fill="#211b2b"/>
-
-          {/* Girl */}
-          <path d="M375 270 Q345 285 338 316 L490 316 Q475 282 433 270Z" fill="#302039"/>
-          <path d="M370 194 Q335 212 342 275 L443 275 Q451 215 410 194Z" fill="#49304d"/>
-          <path d="M365 220 Q330 235 322 267 L351 279 Q370 250 386 245Z" fill="#49304d"/>
-          <path d="M366 180 Q340 145 352 112 Q362 78 397 82 Q435 83 441 125 Q444 162 417 190Z" fill="#f0b58e"/>
-          <path d="M347 144 Q336 90 373 65 Q414 43 449 88 Q464 113 443 172 Q435 126 410 104 Q387 133 347 144Z" fill="#352035"/>
-          <path d="M441 110 Q470 145 452 225 L428 242 Q442 173 414 135Z" fill="#352035"/>
-          <path d="M354 115 Q337 166 363 218 L377 226 Q361 162 389 119Z" fill="#352035"/>
-
-          {/* Sitting legs */}
-          <path d="M145 275 Q110 286 90 306 Q87 319 115 320 L250 320 Q264 305 231 292 L198 275Z" fill="#171b32"/>
-          <path d="M345 275 Q320 291 333 307 L470 320 Q498 319 489 306 Q455 284 421 275Z" fill="#35233c"/>
-
-          {/* Hair highlights */}
-          <path d="M177 91 Q198 72 224 91" stroke="#69506a" strokeWidth="4" fill="none" strokeLinecap="round"/>
-          <path d="M369 83 Q397 58 427 91" stroke="#896080" strokeWidth="4" fill="none" strokeLinecap="round"/>
-
-          {/* Hands together */}
-          <path d="M244 247 Q275 261 294 248 Q306 239 318 249 Q331 261 351 246"
-            fill="none" stroke="#e7a77f" strokeWidth="12" strokeLinecap="round"/>
-          <path d="M294 249 Q301 235 310 249" stroke="#f5c4b0" strokeWidth="5" fill="none"/>
-        </svg>
+        <img
+          src={`${import.meta.env.BASE_URL}images/sunrise-couple.webp`}
+          alt="Anime couple watching a beautiful sunrise"
+        />
       </div>
 
       <div className="sunrise-bottom-caption">

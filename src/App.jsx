@@ -1,0 +1,171 @@
+import React, { useEffect, useState } from 'react'
+import {
+  Sun, Sunset, Moon, CloudRain, Heart, Stars, Camera, Mail, Gift,
+  Music2, VolumeX, Sparkles, Menu, X, ArrowRight, Play, Pause, Send,
+  Infinity as InfinityIcon, Orbit, ChevronLeft, ChevronRight
+} from 'lucide-react'
+
+const pages = [
+  { id:'home', label:'Home', icon:Stars },
+  { id:'sunrise', label:'Sunrise', icon:Sun },
+  { id:'sunset', label:'Sunset', icon:Sunset },
+  { id:'moon', label:'Moon & Space', icon:Moon },
+  { id:'rain', label:'Rainy Day', icon:CloudRain },
+  { id:'memory', label:'Our Memory', icon:Camera },
+  { id:'universe', label:'Our Universe', icon:Orbit },
+  { id:'letters', label:'Love Letters', icon:Mail },
+  { id:'wish', label:'Wish Under Stars', icon:Sparkles },
+]
+
+const messages = [
+  { category: 'Romantic ❤️', text: 'You are my favourite part of every day, even when we are miles apart. ♡' },
+  { category: 'Romantic ❤️', text: 'If I could send you one thing through this screen, it would be a hug that lasts forever.' },
+  { category: 'Romantic ❤️', text: 'Somehow, your name makes an ordinary notification feel magical.' },
+  { category: 'Romantic ❤️', text: "I don't need a perfect day; a little time with you is enough." },
+  { category: 'Romantic ❤️', text: 'My favourite place is wherever our conversation takes me.' },
+  { category: 'Romantic ❤️', text: 'You are the softest thought in the middle of my busiest day.' },
+  { category: 'Romantic ❤️', text: 'Every time we talk, my world gets a little brighter.' },
+  { category: 'Romantic ❤️', text: 'If stars could write letters, every one would spell your name.' },
+  { category: 'Romantic ❤️', text: 'You make distance feel smaller and hope feel bigger.' },
+  { category: 'Romantic ❤️', text: 'I would choose your hello in a thousand different timelines.' },
+  { category: 'Romantic ❤️', text: 'You are not just a chapter; you are the plot twist I adore.' },
+  { category: 'Romantic ❤️', text: 'My heart has a favourite notification, and it is yours.' },
+  { category: 'Romantic ❤️', text: 'Even a quiet moment feels special when I get to share it with you.' },
+  { category: 'Romantic ❤️', text: 'I hope you always feel cherished, appreciated, and wonderfully loved.' },
+  { category: 'Romantic ❤️', text: "One day, let's watch a sunset together and remember this little beginning." },
+  { category: 'Cute 🥰', text: 'Reminder: you are ridiculously adorable. This is an official announcement.' },
+  { category: 'Cute 🥰', text: 'Sending you one pocket-sized hug and a thousand tiny kisses. ♡' },
+  { category: 'Cute 🥰', text: 'If smiling was a competition, you would win just by saying hi.' },
+  { category: 'Cute 🥰', text: 'You deserve snacks, naps, compliments, and unlimited forehead kisses.' },
+  { category: 'Cute 🥰', text: 'I hope something cute happens to you today. Like me texting you. 😌' },
+  { category: 'Cute 🥰', text: 'You are my favourite reason to check my phone.' },
+  { category: 'Cute 🥰', text: 'If you were a star, I would still call you my sunshine.' },
+  { category: 'Cute 🥰', text: 'Please accept this invisible flower: 🌷 and this very visible smile: 😊' },
+  { category: 'Cute 🥰', text: 'You + me + silly conversations = a pretty perfect formula.' },
+  { category: 'Cute 🥰', text: 'Tiny reminder: drink water, take a breath, and keep being you.' },
+  { category: 'Missing You 🥺', text: 'If you miss me, look at the moon. We can share that little view.' },
+  { category: 'Missing You 🥺', text: 'I wish I could turn this message into a warm, real-life hug.' },
+  { category: 'Missing You 🥺', text: "The chat feels quiet when your name isn't lighting it up." },
+  { category: 'Missing You 🥺', text: 'Until we can share the same place, let this note sit beside you.' },
+  { category: 'Missing You 🥺', text: 'I hope the distance is gentle with us today.' },
+  { category: 'Missing You 🥺', text: 'If I could fast-forward one thing, it would be the wait for our first hello in person.' },
+  { category: 'Missing You 🥺', text: 'Close your eyes for a second: imagine me cheering you on from nearby.' },
+  { category: 'Missing You 🥺', text: 'Some days I just want to tell you everything while sitting beside you.' },
+  { category: 'Missing You 🥺', text: "Sending a little 'I wish you were here' across the miles." },
+  { category: 'Missing You 🥺', text: 'Even when we are busy, you still cross my mind.' },
+  { category: 'Emotional 💗', text: 'Thank you for letting me be a small part of your world.' },
+  { category: 'Emotional 💗', text: 'I hope you never have to pretend to be okay around me.' },
+  { category: 'Emotional 💗', text: 'Your feelings matter, even the ones you struggle to put into words.' },
+  { category: 'Emotional 💗', text: 'I am grateful for the trust we build one conversation at a time.' },
+  { category: 'Emotional 💗', text: "You don't have to be perfect to be precious to someone." },
+  { category: 'Emotional 💗', text: 'May you always find a safe place to rest your heart.' },
+  { category: 'Emotional 💗', text: 'I hope you see in yourself even a little of the beauty I see in you.' },
+  { category: 'Emotional 💗', text: 'Thank you for every laugh, every honest word, and every little moment.' },
+  { category: 'Emotional 💗', text: 'Whatever today feels like, you deserve kindness—including from yourself.' },
+  { category: 'Emotional 💗', text: 'Our story is still being written, and every sincere page matters.' },
+  { category: 'Forever ♾️', text: "No countdown can measure what 'puri zindagi' means to me. ♾️" },
+  { category: 'Forever ♾️', text: "Let's keep choosing honesty, patience, laughter, and care." },
+  { category: 'Forever ♾️', text: 'One day at a time, one memory at a time, one beautiful story.' },
+  { category: 'Forever ♾️', text: 'May our little universe always have room for dreams and new beginnings.' },
+  { category: 'Forever ♾️', text: 'Different screens, same sky—and a hope for all the tomorrows.' }
+]
+
+function StarsLayer() {
+  return <div className="stars-layer" aria-hidden="true">{Array.from({length:75},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,top:`${(i*61)%100}%`,animationDelay:`${(i%9)*.4}s`,opacity:.25+(i%7)/10}} />)}</div>
+}
+
+function Couple({ small=false }) {
+  return <div className={`couple ${small?'small':''}`} aria-label="Illustration of two people sitting together">
+    <div className="person boy"><span className="head"/><span className="body"/></div>
+    <div className="person girl"><span className="head"/><span className="hair"/><span className="body"/></div>
+    <div className="ground"/>
+  </div>
+}
+
+function Scene({ type='night', title, subtitle, quote, children }) {
+  return <section className={`scene scene-${type}`}>
+    <StarsLayer />
+    <div className="scene-orb"/><div className="scene-horizon"/>
+    <div className="scene-content">
+      <span className="eyebrow"><Sparkles size={14}/> A little moment in our universe</span>
+      <h1>{title}</h1><p className="scene-sub">{subtitle}</p>
+      <Couple />
+      <blockquote>{quote}</blockquote>
+      {children}
+    </div>
+  </section>
+}
+
+export default function App(){
+  const [page,setPage]=useState('home')
+  const [mobileOpen,setMobileOpen]=useState(false)
+  const [music,setMusic]=useState(false)
+  const [jarIndex,setJarIndex]=useState(-1)
+  const [drawn,setDrawn]=useState([])
+  const [showMissYou,setShowMissYou]=useState(false)
+  const [letter,setLetter]=useState('')
+  const [wish,setWish]=useState('')
+  const [wishSent,setWishSent]=useState(false)
+  const [memoryIndex,setMemoryIndex]=useState(0)
+
+  useEffect(()=>{document.title='Pgl Admi 🥰 × Sweetheart 😊 | Our Little Universe'},[])
+  const go=(id)=>{setPage(id);setMobileOpen(false);window.scrollTo({top:0,behavior:'smooth'})}
+  const current=pages.find(p=>p.id===page)
+  const nextMemory=()=>setMemoryIndex(v=>(v+1)%3)
+  const drawLetter=()=>{
+    let remaining=messages.map((_,i)=>i).filter(i=>!drawn.includes(i))
+    if(remaining.length===0){ remaining=messages.map((_,i)=>i); setDrawn([]) }
+    const chosen=remaining[Math.floor(Math.random()*remaining.length)]
+    setJarIndex(chosen)
+    setDrawn(prev=>prev.length===messages.length-1?[]:[...prev,chosen])
+  }
+
+  return <div className="app">
+    <header className="topbar">
+      <button className="brand" onClick={()=>go('home')}><span className="brand-mark">♡</span><span>OUR LITTLE <b>UNIVERSE</b></span></button>
+      <nav className={mobileOpen?'nav open':'nav'}>
+        {pages.map(p=><button key={p.id} className={page===p.id?'nav-link active':'nav-link'} onClick={()=>go(p.id)}>{p.label}</button>)}
+      </nav>
+      <div className="top-actions">
+        <button className="music-btn" onClick={()=>setMusic(!music)} title="Toggle music"><span className="music-dot"/>{music?<VolumeX size={16}/>:<Music2 size={16}/>}<span className="music-label">{music?'Sound off':'Sound'}</span></button>
+        <button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Menu">{mobileOpen?<X/>:<Menu/>}</button>
+      </div>
+    </header>
+
+    <main>
+      {page==='home' && <section className="hero">
+        <StarsLayer/><div className="hero-moon"/><div className="hero-glow"/>
+        <div className="hero-copy">
+          <div className="newyear-pill"><Sparkles size={14}/> NEW YEAR • 2027</div>
+          <p className="tiny-kicker">A universe made for two hearts</p>
+          <h1>Pgl Admi <span>🥰</span><br/><em>&</em> Sweetheart <span>😊</span></h1>
+          <p className="hero-desc">We may have met through a screen, but the smiles and memories are real. Here's a little world just for us.</p>
+          <div className="hero-ctas"><button className="primary-btn" onClick={()=>go('memory')}>Enter our memories <ArrowRight size={17}/></button><button className="ghost-btn" onClick={()=>go('universe')}>Explore our universe <Orbit size={17}/></button></div>
+          <div className="forever-line"><span/> DATE: PURI ZINDAGI <b>·</b> TIME: PURI ZINDAGI <InfinityIcon size={16}/></div>
+        </div>
+        <div className="hero-couple"><Couple/><div className="caption-chip">You & me, under one sky ♡</div></div>
+        <div className="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
+      </section>}
+
+      {page==='sunrise' && <Scene type="sunrise" title="A New Day, With You" subtitle="SUNRISE WORLD · A SOFT BEGINNING" quote="Every sunrise is a tiny reminder that beautiful things can begin again. ♡"><button className="primary-btn" onClick={()=>go('letters')}>Leave a morning note <ArrowRight size={17}/></button></Scene>}
+      {page==='sunset' && <Scene type="sunset" title="Stay For The Sunset" subtitle="SUNSET WORLD · GOLDEN HOUR" quote="If the sky could keep one colour forever, I would choose the colour of this moment with you."><button className="primary-btn" onClick={()=>go('memory')}>Keep this moment <Heart size={17}/></button></Scene>}
+      {page==='moon' && <Scene type="moon" title="Under The Same Moon" subtitle="MOON & SPACE · INFINITE LITTLE LIGHTS" quote="We may be far apart, but we can still look up at the same moon. 🌙"><div className="planet-row"><span>✦ SATURN</span><span>✧ MILKY WAY</span><span>☾ MOONLIGHT</span></div></Scene>}
+      {page==='rain' && <Scene type="rain" title="A Little Rainy Escape" subtitle="RAINY WORLD · LET THE WORLD SLOW DOWN" quote="Some days call for rain sounds, warm thoughts, and a person who makes you smile. ☔"><div className="rain-drops">☂　·　☔　·　☂</div></Scene>}
+
+      {page==='memory' && <section className="content-page memory-page"><div className="page-heading"><span className="eyebrow"><Heart size={14}/> OUR MEMORY</span><h1>Our story, our little <em>forever.</em></h1><p>Not a first meeting in person — a first hello through a screen, and a connection worth remembering.</p></div>
+        <div className="memory-layout"><div className="polaroid"><div className="memory-art"><div className="chat-bubble">Hey! 😊</div><div className="chat-bubble right">Hii 🥰</div><div className="memory-heart">♡</div><div className="memory-stars">✦　·　✧　·　✦</div></div><div className="polaroid-caption">our first online hello ♡</div></div>
+          <div className="memory-copy"><span className="memory-tag">A MOMENT WE KEEP</span><h2>Pgl Admi 🥰 <i>×</i> Sweetheart 😊</h2><p>Two people, two screens, one unexpected beginning. We haven't met face to face yet, but every conversation can become a little memory of its own.</p><div className="date-card"><div><small>DATE</small><strong>Puri Zindagi</strong></div><div><small>TIME</small><strong>Puri Zindagi ♾️</strong></div></div><div className="memory-quote">“No date, no time limit… just you and me, forever.”</div><button className="outline-btn" onClick={nextMemory}>View next memory <ArrowRight size={16}/></button><small className="memory-count">MEMORY NOTE {memoryIndex+1} / 3</small></div>
+        </div>
+      </section>}
+
+      {page==='universe' && <section className="content-page universe-page"><div className="page-heading"><span className="eyebrow"><Orbit size={14}/> OUR LITTLE UNIVERSE</span><h1>Somewhere between <em>stars & dreams.</em></h1><p>A tiny corner of the galaxy that belongs to this story.</p></div><div className="universe-card"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="universe-sun">♡</div><button className="planet p1 star-secret" onClick={()=>window.alert("Our little secret: no matter how far apart we are, I am cheering for you. ♡")} aria-label="Open a secret star message">✦</button><span className="planet p2">☾</span><span className="planet p3">✧</span><div className="universe-label">PGL ADMI <b>♡</b> SWEETHEART</div></div><p className="center-note">Two little lights, sharing one endless sky.</p></section>}
+
+      {page==='letters' && <section className="content-page letters-page"><div className="page-heading"><span className="eyebrow"><Mail size={14}/> LOVE LETTER JAR</span><h1>A little note, <em>just for you.</em></h1><p>Tap the jar for a little reminder. Every note appears once before the jar reshuffles.</p></div><button className="jar" onClick={drawLetter}><span className="jar-lid"/><span className="jar-glow">♡</span><span className="jar-label">OPEN WHEN YOU MISS ME</span><span className="jar-fireflies">✦　·　✧　·　✦</span></button>{jarIndex>=0&&<div className="revealed-note"><span className="memory-tag">{messages[jarIndex].category}</span><p>“{messages[jarIndex].text}”</p><small>{drawn.length===0?'All 50 notes opened · jar reshuffled':`${drawn.length} / 50 notes opened`}</small></div>}<button className="outline-btn miss-you-btn" onClick={()=>setShowMissYou(v=>!v)}>Open when you miss me ♡</button>{showMissYou&&<div className="revealed-note">“Take a breath, sweetheart. You are cared for, you are important, and you don't have to face every hard moment alone. Imagine the biggest warm hug from me. ♡”</div>}<p className="center-note">50 little reminders, shuffled without repeats until every note has found you. 💌</p></section>}
+
+      {page==='wish' && <section className="content-page wish-page"><div className="page-heading"><span className="eyebrow"><Sparkles size={14}/> WISH UNDER THE STARS</span><h1>Make a wish, <em>Sweetheart.</em></h1><p>Write a wish and send it into our imaginary night sky.</p></div><div className="wish-box"><div className="wish-star">✦</div><textarea value={wish} onChange={e=>{setWish(e.target.value);setWishSent(false)}} placeholder="If I could wish for one thing..." maxLength={220}/><button className="primary-btn" disabled={!wish.trim()} onClick={()=>setWishSent(true)}>Send my wish <Send size={16}/></button>{wishSent&&<p className="sent-message">Your wish is shining among the stars. ✨</p>}</div></section>}
+    </main>
+
+    <footer><div className="footer-heart">♡</div><p>MADE WITH LOVE FOR <b>PGL ADMI 🥰 & SWEETHEART 😊</b></p><span>“Different screens, same sky.” · NEW YEAR 2027</span></footer>
+    {music&&<div className="music-notice"><Music2 size={15}/> Add your own licensed <code>public/music.mp3</code> to enable a soundtrack. <button onClick={()=>setMusic(false)}>Got it</button></div>}
+  </div>
+}

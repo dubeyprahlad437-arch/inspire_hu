@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   Sun, Sunset, Moon, CloudRain, Heart, Stars, Camera, Mail,
   Music2, VolumeX, Sparkles, Menu, X, ArrowRight, Send,
@@ -176,6 +176,9 @@ export default function App() {
   const [page,setPage]=useState('home')
   const [mobileOpen,setMobileOpen]=useState(false)
   const [music,setMusic]=useState(false)
+  const [musicError,setMusicError]=useState('')
+  const audioRef=useRef(null)
+
   const [jarIndex,setJarIndex]=useState(-1)
   const [drawn,setDrawn]=useState([])
   const [showMissYou,setShowMissYou]=useState(false)
@@ -203,6 +206,26 @@ export default function App() {
       setMemoryError('Storage is full. Please remove a photo and try again.')
     }
   },[memoryPhotos])
+
+  const toggleMusic=async()=>{
+    const audio=audioRef.current
+    if(!audio) return
+
+    if(audio.paused){
+      setMusicError('')
+      try {
+        await audio.play()
+        setMusic(true)
+      } catch {
+        setMusic(false)
+        setMusicError('Music could not play. Please check that love-music.mp3 is uploaded correctly.')
+      }
+    } else {
+      audio.pause()
+      setMusic(false)
+      setMusicError('')
+    }
+  }
 
   const go=(id)=>{
     setPage(id)
@@ -276,6 +299,19 @@ export default function App() {
 
   return (
     <div className="app">
+
+      {/* BACKGROUND MUSIC */}
+      <audio
+        ref={audioRef}
+        src={`${import.meta.env.BASE_URL}music/love-music.mp3`}
+        loop
+        preload="none"
+        onError={()=>{
+          setMusic(false)
+          setMusicError('Song file not found. Please check public/music/love-music.mp3')
+        }}
+      />
+
       <header className="topbar">
         <button className="brand" onClick={()=>go('home')}>
           <span className="brand-mark">♡</span>
@@ -295,16 +331,32 @@ export default function App() {
         </nav>
 
         <div className="top-actions">
-          <button className="music-btn" onClick={()=>setMusic(!music)} title="Toggle music">
+          <button
+            className="music-btn"
+            onClick={toggleMusic}
+            title={music?'Pause music':'Play Apna Bana Le'}
+            aria-label={music?'Pause background music':'Play background music'}
+          >
             <span className="music-dot"/>
             {music?<VolumeX size={16}/>:<Music2 size={16}/>}
-            <span className="music-label">{music?'Sound off':'Sound'}</span>
+            <span className="music-label">
+              {music?'Music On':'Our Love Song'}
+            </span>
           </button>
+
           <button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Menu">
             {mobileOpen?<X/>:<Menu/>}
           </button>
         </div>
       </header>
+
+      {musicError && (
+        <div className="music-notice" role="alert">
+          <Music2 size={15}/>
+          {musicError}
+          <button onClick={()=>setMusicError('')}>Close</button>
+        </div>
+      )}
 
       <main>
         {page==='home' && (
@@ -536,14 +588,6 @@ export default function App() {
           </section>
         )}
       </main>
-
-      {music && (
-        <div className="music-notice">
-          <Music2 size={15}/>
-          Add your own licensed <code>public/music.mp3</code> to enable a soundtrack.
-          <button onClick={()=>setMusic(false)}>Got it</button>
-        </div>
-      )}
     </div>
   )
 }
